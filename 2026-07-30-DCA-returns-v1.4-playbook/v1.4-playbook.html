@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Runbook — May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --bg-card: #ffffff;
+  --bg-soft: #f3efe8;
+  --ink: #14171c;
+  --ink-mid: #4a4d54;
+  --ink-light: #8a8d93;
+  --line: #e0dbd0;
+  --line-soft: #ecead0;
+  --buy: #2d6b3c;
+  --buy-bg: #e8f0e4;
+  --avoid: #a8322a;
+  --avoid-bg: #f5e4e2;
+  --wait: #a16a12;
+  --wait-bg: #faedd6;
+  --info: #1c3f6e;
+  --info-bg: #e3ecf6;
+}
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 24px 20px 60px;
+  line-height: 1.55;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+ 
+.container { max-width: 760px; margin: 0 auto; }
+ 
+/* === HEADER === */
+.runbook-header {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0.5px solid var(--line);
+  padding: 20px 0 18px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.runbook-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 100;
+}
+.runbook-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-mid);
+}
+.runbook-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--ink-light);
+  text-align: right;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.runbook-meta .status-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--wait);
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+ 
+/* === SECTION === */
+.section {
+  margin-bottom: 36px;
+}
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--ink-light);
+  display: inline-block;
+}
+.section-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.section-intro {
+  font-size: 14px;
+  color: var(--ink-mid);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+ 
+/* === STATUS BOARD === */
+.status-board {
+  background: var(--bg-card);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 0.5px solid var(--line-soft);
+  gap: 12px;
+}
+.status-row:last-child { border-bottom: none; }
+.status-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-light);
+  white-space: nowrap;
+}
+.status-val {
+  font-size: 13px;
+  text-align: right;
+  font-weight: 500;
+}
+ 
+/* === FRAMEWORK MATRIX === */
+.matrix {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.matrix-cell {
+  background: var(--bg-card);
+  padding: 14px 12px;
+  text-align: center;
+}
+.matrix-header {
+  background: var(--bg-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mid);
+}
+.matrix-row-label {
+  background: var(--bg-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.matrix-action {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.matrix-action.buy { color: var(--buy); }
+.matrix-action.avoid { color: var(--avoid); }
+.matrix-action small {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+ 
+/* === TRIGGER TABLE === */
+.trigger-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--line);
+  align-items: start;
+}
+.trigger-row:first-child { padding-top: 0; }
+.trigger-row:last-child { border-bottom: none; }
+.trigger-condition {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.trigger-condition.severe { color: var(--avoid); }
+.trigger-condition.moderate { color: var(--wait); }
+.trigger-condition.mild { color: var(--info); }
+.trigger-action {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+.trigger-action strong { color: var(--ink); font-weight: 600; }
+ 
+/* === WATCHLIST === */
+.watchlist {
+  background: var(--bg-card);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.watch-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 90px 90px;
+  gap: 8px;
+  padding: 13px 14px;
+  border-bottom: 0.5px solid var(--line-soft);
+  align-items: center;
+  font-size: 12.5px;
+}
+.watch-row.header {
+  background: var(--bg-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+}
+.watch-row:last-child { border-bottom: none; }
+.watch-ticker {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 12px;
+}
+.watch-name { color: var(--ink-mid); font-size: 12px; }
+.watch-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  text-align: right;
+}
+.watch-tier {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-align: center;
+  width: fit-content;
+  justify-self: end;
+}
+.tier-1 { background: var(--buy-bg); color: var(--buy); }
+.tier-2 { background: var(--info-bg); color: var(--info); }
+.tier-3 { background: var(--wait-bg); color: var(--wait); }
+.tier-4 { background: var(--avoid-bg); color: var(--avoid); }
+ 
+/* === SCENARIO CARDS === */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.scenario-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 14px 13px;
+}
+.scenario-card.priority { border-left: 3px solid var(--buy); }
+.scenario-card.alert { border-left: 3px solid var(--avoid); }
+.scenario-card.watch { border-left: 3px solid var(--wait); }
+.scenario-card.info { border-left: 3px solid var(--info); }
+.scenario-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.scenario-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.scenario-prob {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.scenario-action {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+.scenario-action strong { color: var(--ink); font-weight: 600; }
+ 
+/* === DOS AND DONTS === */
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.rules-col h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.rules-col.do h3 { color: var(--buy); }
+.rules-col.dont h3 { color: var(--avoid); }
+.rule-item {
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  padding: 7px 0;
+  display: flex;
+  gap: 8px;
+  line-height: 1.45;
+}
+.rule-item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  margin-top: 8px;
+}
+.rules-col.do .rule-item::before { background: var(--buy); }
+.rules-col.dont .rule-item::before { background: var(--avoid); }
+ 
+/* === CALENDAR === */
+.calendar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--line-soft);
+  align-items: center;
+  font-size: 12.5px;
+}
+.calendar-row:last-child { border-bottom: none; }
+.calendar-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.calendar-desc { color: var(--ink-mid); }
+.calendar-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: right;
+  font-weight: 600;
+}
+.tag-avoid { color: var(--avoid); }
+.tag-watch { color: var(--wait); }
+.tag-act { color: var(--buy); }
+ 
+/* === FOOTER === */
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 0.5px solid var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.7;
+}
+ 
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .runbook-title { font-size: 26px; }
+  .runbook-meta { text-align: left; }
+  .matrix { grid-template-columns: 70px 1fr 1fr; font-size: 11px; }
+  .trigger-row { grid-template-columns: 100px 1fr; gap: 10px; }
+  .watch-row { grid-template-columns: 55px 1fr 70px 65px; font-size: 12px; }
+  .watch-row .watch-name { font-size: 11px; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; gap: 20px; }
+  .calendar-row { grid-template-columns: 85px 1fr 65px; }
+}
+ 
+/* === v1.4 ADDITIONS === */
+.alloc {
+  background: var(--bg-card);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.alloc-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 96px 108px;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 0.5px solid var(--line-soft);
+  align-items: center;
+  font-size: 12.5px;
+}
+.alloc-row.header {
+  background: var(--bg-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+}
+.alloc-row.total {
+  background: var(--bg-soft);
+  font-weight: 600;
+  border-bottom: none;
+}
+.alloc-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 13px;
+}
+.alloc-what { font-size: 12.5px; }
+.alloc-what small {
+  display: block;
+  color: var(--ink-light);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.alloc-amt {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  text-align: right;
+  font-size: 12.5px;
+}
+.alloc-where {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-light);
+  text-align: right;
+}
+ 
+.callout {
+  border-left: 3px solid var(--info);
+  background: var(--info-bg);
+  border-radius: 0 4px 4px 0;
+  padding: 13px 15px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin-top: 14px;
+}
+.callout.warn { border-left-color: var(--wait); background: var(--wait-bg); }
+.callout.act { border-left-color: var(--buy); background: var(--buy-bg); }
+.callout strong { color: var(--ink); font-weight: 600; }
+.callout .callout-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+  color: var(--info);
+}
+.callout.warn .callout-label { color: var(--wait); }
+.callout.act .callout-label { color: var(--buy); }
+ 
+.delta-row {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--line-soft);
+  align-items: start;
+  font-size: 12.5px;
+}
+.delta-row:last-child { border-bottom: none; }
+.delta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.delta-tag.added { color: var(--buy); }
+.delta-tag.removed { color: var(--avoid); }
+.delta-tag.changed { color: var(--wait); }
+.delta-text { color: var(--ink-mid); line-height: 1.55; }
+.delta-text strong { color: var(--ink); font-weight: 600; }
+ 
+.ledger {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  background: var(--bg-soft);
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 16px;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  overflow-x: auto;
+  white-space: pre;
+}
+ 
+.open-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 90px;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--line-soft);
+  align-items: start;
+  font-size: 12.5px;
+}
+.open-row:last-child { border-bottom: none; }
+.open-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+.open-text { color: var(--ink-mid); line-height: 1.5; }
+.open-when {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+ 
+@media (max-width: 600px) {
+  .alloc-row { grid-template-columns: 44px 1fr 74px; font-size: 12px; }
+  .alloc-where { display: none; }
+  .delta-row { grid-template-columns: 92px 1fr; gap: 10px; }
+  .open-row { grid-template-columns: 20px 1fr 66px; }
+  .ledger { font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+ 
+<!-- HEADER -->
+<div class="runbook-header">
+  <div>
+    <div class="runbook-title">Investment <em>runbook</em></div>
+  </div>
+  <div class="runbook-meta">
+    <div><span class="status-dot" style="background: var(--buy);"></span>Status: Deploying on schedule</div>
+    <div>Version 1.4 — 30 July 2026</div>
+  </div>
+</div>
+ 
+<!-- SECTION 1: WHAT CHANGED -->
+<div class="section">
+  <div class="section-label">01 — Changelog</div>
+  <div class="section-title">What changed from v1.3</div>
+  <p class="section-intro">v1.3 proposed 45% S&amp;P / 25% ex-US / 20% Thai dividend / 10% gold. That allocation is superseded. The changes below are the reasons why.</p>
+  <div class="delta-row">
+    <div class="delta-tag removed">Removed</div>
+    <div class="delta-text"><strong>Thai dividend sleeve (20% → 0%).</strong> KBank employment already concentrates salary, job security, and human capital in Thai financials. SETHD-type funds are bank-heavy, so the sleeve correlates with income rather than hedging it. The SET also sits below its 2018 level after eight years and has already rallied ~39% off its 52-week low, weakening the valuation case.</div>
+  </div>
+  <div class="delta-row">
+    <div class="delta-tag changed">Changed</div>
+    <div class="delta-text"><strong>Ex-US moved inside VT.</strong> A single global fund at market weight replaces separate US and ex-US lines. Market-cap weight is the position that requires no forecast; overweighting either side requires one.</div>
+  </div>
+  <div class="delta-row">
+    <div class="delta-tag changed">Changed</div>
+    <div class="delta-text"><strong>US-situs action threshold moved from $45–50k to $100k.</strong> The statutory exemption is $60k, but below ~$100k the tax at stake is smaller than the friction of IBKR onboarding. There is no lock-in: switching later costs commission, spread and FX only.</div>
+  </div>
+  <div class="delta-row">
+    <div class="delta-tag added">Added</div>
+    <div class="delta-text"><strong>Cash glide path with a fixed end date.</strong> Deployment is calendar-driven, not trigger-driven. Waiting for a crash is how 69% cash happened.</div>
+  </div>
+  <div class="delta-row">
+    <div class="delta-tag added">Added</div>
+    <div class="delta-text"><strong>Satellite hard cap at 15%,</strong> plus a discretionary alpha log. Quality + Panic stays, but it is now sized and measured.</div>
+  </div>
+</div>
+ 
+<!-- SECTION 2: MONTHLY ALLOCATION -->
+<div class="section">
+  <div class="section-label">02 — The Allocation</div>
+  <div class="section-title">Where ฿38,000 goes every month</div>
+  <p class="section-intro">Base: ฿56,000 take-home less ฿18,000 expenses. Provident fund is maxed off the top, before this table. Set as a standing order on the same date each month. Do not look at prices on execution day.</p>
+  <div class="alloc">
+    <div class="alloc-row header">
+      <div>Share</div><div>Sleeve</div><div>Amount</div><div>Platform</div>
+    </div>
+    <div class="alloc-row">
+      <div class="alloc-pct">68%</div>
+      <div class="alloc-what">VT — Vanguard Total World<small>Core. ~63% US / 37% ex-US, self-rebalancing</small></div>
+      <div class="alloc-amt">฿26,000</div>
+      <div class="alloc-where">Dime</div>
+    </div>
+    <div class="alloc-row">
+      <div class="alloc-pct">16%</div>
+      <div class="alloc-what">SP50001 — S&amp;P 500 DR<small>Situs-free US exposure. THB rail, no FX, CGT-exempt</small></div>
+      <div class="alloc-amt">฿6,000</div>
+      <div class="alloc-where">SET</div>
+    </div>
+    <div class="alloc-row">
+      <div class="alloc-pct">11%</div>
+      <div class="alloc-what">Thai gold fund<small>Crash dry powder, not a return sleeve</small></div>
+      <div class="alloc-amt">฿4,000</div>
+      <div class="alloc-where">SET / fund</div>
+    </div>
+    <div class="alloc-row">
+      <div class="alloc-pct">5%</div>
+      <div class="alloc-what">Active trading<small>Hard cap. Never replenished from investment capital</small></div>
+      <div class="alloc-amt">฿2,000</div>
+      <div class="alloc-where">Exness</div>
+    </div>
+    <div class="alloc-row total">
+      <div class="alloc-pct">100%</div>
+      <div class="alloc-what">Resulting exposure: ~57% US · ~26% ex-US · ~11% gold · 5% speculation</div>
+      <div class="alloc-amt">฿38,000</div>
+      <div class="alloc-where"></div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="callout-label">Backtest finding — 217 months, Jul 2008 to Jul 2026</span>
+    Holding the ฿2,000 trading sleeve at 0% cost <strong>฿996,288</strong> versus investing it proportionally — about 3.8% of terminal wealth, and that assumes the Exness account merely breaks even. If this sleeve is kept, fund it from the ฿18,000 expense budget, not from investment capital.
+  </div>
+  <div class="callout">
+    <span class="callout-label">Windfalls</span>
+    Bonuses and tax refunds follow the same percentages, in the month they land. Lump sums that arrive without a rule attached are the ones that get spent.
+  </div>
+</div>
+ 
+<!-- SECTION 3: CASH ARCHITECTURE -->
+<div class="section">
+  <div class="section-label">03 — Cash Architecture</div>
+  <div class="section-title">Closing the deployment gap</div>
+  <p class="section-intro">Cash drag has been the single largest cost in this portfolio — larger than any allocation debate. The glide path below is deliberately mechanical so it cannot be renegotiated during a rally or a selloff.</p>
+  <div class="status-board">
+    <div class="status-row">
+      <span class="status-key">Emergency fund</span>
+      <span class="status-val">฿120,000 · locked · never deployed</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Deployment pool</span>
+      <span class="status-val">Remainder ÷ 18 · one tranche per month</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Tranche allocation</span>
+      <span class="status-val">68 / 16 / 11 — skip the active line</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Completion</span>
+      <span class="status-val" style="color: var(--buy);">January 2028</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Satellite reserve</span>
+      <span class="status-val">Carved out before the ÷18 · funds watchlist entries</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Trigger</span>
+      <span class="status-val" style="color: var(--avoid);">Calendar. Not price. Not news.</span>
+    </div>
+  </div>
+  <div class="callout act">
+    <span class="callout-label">Open action — this month</span>
+    ฿20,000 is sitting undeployed in Dime. Buy it. Gold is ~1.5 months ahead (฿10,000 bought against a ฿4,000 target) — skip gold in August, buy ฿2,000 in September to true up.
+  </div>
+</div>
+ 
+<!-- SECTION 4: FRAMEWORK -->
+<div class="section">
+  <div class="section-label">04 — The Framework</div>
+  <div class="section-title">Every satellite decision passes through this filter</div>
+  <p class="section-intro">This governs the satellite only. The core allocation in Section 02 runs regardless of quadrant, market level, or conviction. Google at $155 and AMD at $103 sat top-left. RKLB at $127 sat top-right.</p>
+  <div class="matrix">
+    <div class="matrix-cell matrix-header"></div>
+    <div class="matrix-cell matrix-header">Panic Selloff</div>
+    <div class="matrix-cell matrix-header">Hype / ATH</div>
+    <div class="matrix-cell matrix-row-label">Quality</div>
+    <div class="matrix-cell matrix-action buy">Buy<small>Your edge</small></div>
+    <div class="matrix-cell matrix-action avoid">Avoid<small>Wait for dip</small></div>
+    <div class="matrix-cell matrix-row-label">Broken</div>
+    <div class="matrix-cell matrix-action avoid">Avoid<small>Falling knife</small></div>
+    <div class="matrix-cell matrix-action avoid">Avoid<small>Short candidate</small></div>
+  </div>
+  <div class="callout">
+    <span class="callout-label">What the edge actually is</span>
+    Not superior information — that fight is unwinnable. It is the structural ability to buy quality when others are forced to sell: no redemptions, no career risk, no quarterly reporting, a thirty-year horizon. That edge is real but <strong>episodic</strong>. It produces a handful of opportunities a year, which is precisely why it cannot absorb the whole portfolio.
+  </div>
+</div>
+ 
+<!-- SECTION 5: SATELLITE -->
+<div class="section">
+  <div class="section-label">05 — Satellite Rules</div>
+  <div class="section-title">Discretionary equity, sized and measured</div>
+  <div class="status-board">
+    <div class="status-row">
+      <span class="status-key">Hard cap</span>
+      <span class="status-val">15% of total portfolio · no exceptions for conviction</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Funded from</span>
+      <span class="status-val">Satellite reserve · never from the monthly ฿38,000</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Entry condition</span>
+      <span class="status-val">Name is on the watchlist with a written thesis and target</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Position count</span>
+      <span class="status-val">Concentration inside the sleeve is fine · the cap does the work</span>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="callout-label">Why 15% and not 50%</span>
+    Assuming the core compounds at 8% over 20 years: an 85/15 split returns 6.42× if the satellite compounds at 15%, and 4.11× if the satellite returns nothing — risking ~12% of terminal wealth to gain ~38%. At 50/50 the same two cases are 10.51× and 2.83× — risking 39% to gain 125%. The asymmetry is favourable at 15% and unfavourable at 50%.
+  </div>
+  <div class="callout act">
+    <span class="callout-label">Discretionary alpha log — mandatory</span>
+    Every non-core buy gets one line: date, ticker, amount, and the value the same amount would have reached in the core allocation bought that same day. No thesis, no commentary. Mark to market quarterly. In five years this replaces anecdote with evidence.
+    <div class="ledger" style="margin-top:10px;">DATE        TICKER   AMOUNT      CORE-EQUIV   DELTA
+2025-04-08  AMD      ฿ ______    ฿ ______     ______
+2026-__-__  ______   ฿ ______    ฿ ______     ______</div>
+  </div>
+</div>
+ 
+<!-- SECTION 6: TAX AND SITUS -->
+<div class="section">
+  <div class="section-label">06 — Tax &amp; Situs</div>
+  <div class="section-title">The constraint that governs platform choice</div>
+  <p class="section-intro">Situs is determined by what an asset is, not where it is held. VT bought through Dime Thailand is still a US-situs asset. Ireland-domiciled UCITS holding US stocks are not.</p>
+  <div class="status-board">
+    <div class="status-row">
+      <span class="status-key">Counts as US-situs</span>
+      <span class="status-val">VT · SPMO · any US-listed stock or ETF</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Does not count</span>
+      <span class="status-val">SP50001 · NDX01 · Thai funds · VWRA and other UCITS</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Statutory exemption</span>
+      <span class="status-val" style="color: var(--avoid);">$60,000 · no US–Thailand estate tax treaty</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Action threshold</span>
+      <span class="status-val">$100,000 · open IBKR, redirect VT flow to VWRA</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Estimated arrival</span>
+      <span class="status-val" style="color: var(--wait);">12–15 months at glide-path speed</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">W-8BEN</span>
+      <span class="status-val">Must show 15% withholding, not 30% — verify on Dime</span>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="callout-label">Why this matters beyond the tax</span>
+    Above $60,000 the executor must file IRS Form 706-NA and obtain a transfer certificate before the broker releases anything — routinely a year or more. That burden falls on parents, in English, at the worst possible time. It exists even where the tax itself is modest.
+  </div>
+  <div class="callout">
+    <span class="callout-label">Migration is cheap, so there is no urgency and no excuse</span>
+    The US does not tax non-resident capital gains, and Thailand taxes foreign income only on remittance. Switching VT → VWRA costs commission, spread and FX — well under 1% one-off. Start simple on Dime; migrate on schedule.
+  </div>
+</div>
+ 
+<!-- SECTION 7: TRIGGERS -->
+<div class="section">
+  <div class="section-label">07 — Market Triggers</div>
+  <div class="section-title">If this happens, do this</div>
+  <p class="section-intro">These govern the satellite reserve only. The monthly ฿38,000 and the glide-path tranches continue unchanged at every level below. Decisions made in calm, executed in panic.</p>
+  <div class="trigger-row">
+    <div class="trigger-condition mild">S&amp;P −5 to −10%</div>
+    <div class="trigger-action">Mild correction. <strong>Deploy 15–20% of the satellite reserve</strong> into Tier 1 names at or past trigger.</div>
+  </div>
+  <div class="trigger-row">
+    <div class="trigger-condition moderate">S&amp;P −15 to −20%</div>
+    <div class="trigger-action">Moderate correction. <strong>Deploy 35–45%</strong> across Tier 1 and Tier 2. Begin AI mega-cap positions if individual triggers are met.</div>
+  </div>
+  <div class="trigger-row">
+    <div class="trigger-condition severe">S&amp;P −25 to −35%</div>
+    <div class="trigger-action">GFC-scale. <strong>Deploy 60–75% aggressively.</strong> This is the rare event the reserve exists for. Gold sleeve is the funding source — sell gold, buy equity.</div>
+  </div>
+  <div class="trigger-row">
+    <div class="trigger-condition severe">S&amp;P −40%+</div>
+    <div class="trigger-action">Extreme dislocation. <strong>Deploy the remainder,</strong> keeping the ฿120,000 emergency fund untouched. Historic 5–10 year opportunity.</div>
+  </div>
+  <div class="trigger-row">
+    <div class="trigger-condition">New ATH</div>
+    <div class="trigger-action">No change. <strong>Core DCA and glide-path tranches continue.</strong> Refresh watchlist targets. Do not attempt to catch up by buying high.</div>
+  </div>
+  <div class="callout">
+    <span class="callout-label">Independence rule</span>
+    Individual name triggers are independent of index level. CEG at −38% from its high is actionable even with the S&amp;P near an all-time high. The two systems run in parallel and neither vetoes the other.
+  </div>
+</div>
+ 
+<!-- SECTION 8: WATCHLIST -->
+<div class="section">
+  <div class="section-label">08 — Active Watchlist</div>
+  <div class="section-title">Names, tiers, target buy zones</div>
+  <p class="section-intro">Status as last confirmed, 1 July 2026. Prices are stale by four weeks — reconfirm before any entry. Tier 1 = buy at trigger. Tier 2 = structural theme, scale in. Tier 3 = quality but priced. Tier 4 = avoid until conditions change.</p>
+  <div class="watchlist">
+    <div class="watch-row header">
+      <div>Ticker</div><div>Name / Status</div><div>Buy Below</div><div>Tier</div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">CEG</div>
+      <div class="watch-name">Constellation Energy — past trigger, ~38% off ATH</div>
+      <div class="watch-price">$270</div>
+      <div><span class="watch-tier tier-1">Tier 1</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">TEAM</div>
+      <div class="watch-name">Atlassian — at trigger</div>
+      <div class="watch-price">$80</div>
+      <div><span class="watch-tier tier-1">Tier 1</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">NOW</div>
+      <div class="watch-name">ServiceNow — below target, room to add</div>
+      <div class="watch-price">$110</div>
+      <div><span class="watch-tier tier-1">Tier 1</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">META</div>
+      <div class="watch-name">Meta — past −25% trigger</div>
+      <div class="watch-price">−25% from ATH</div>
+      <div><span class="watch-tier tier-3">Tier 3</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">VST</div>
+      <div class="watch-name">Vistra — overshot trigger (~−26%). Reassess thesis before sizing</div>
+      <div class="watch-price">−15% from ATH</div>
+      <div><span class="watch-tier tier-2">Tier 2</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">AVGO</div>
+      <div class="watch-name">Broadcom — close, not triggered (~−24%)</div>
+      <div class="watch-price">−25% from ATH</div>
+      <div><span class="watch-tier tier-3">Tier 3</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">GEV</div>
+      <div class="watch-name">GE Vernova — ~5% off ATH, far from entry</div>
+      <div class="watch-price">$945</div>
+      <div><span class="watch-tier tier-2">Tier 2</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">BWXT</div>
+      <div class="watch-name">BWX Technologies — price unverified</div>
+      <div class="watch-price">−20% from ATH</div>
+      <div><span class="watch-tier tier-2">Tier 2</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">TSM</div>
+      <div class="watch-name">TSMC — price unverified</div>
+      <div class="watch-price">−20% from ATH</div>
+      <div><span class="watch-tier tier-3">Tier 3</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">PANW</div>
+      <div class="watch-name">Palo Alto — at ATH, opposite of trigger direction</div>
+      <div class="watch-price">−20% from ATH</div>
+      <div><span class="watch-tier tier-3">Tier 3</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">RKLB</div>
+      <div class="watch-name">Rocket Lab — well above target</div>
+      <div class="watch-price">$80</div>
+      <div><span class="watch-tier tier-4">Tier 4</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">NET</div>
+      <div class="watch-name">Cloudflare — price unverified, premium to fair value</div>
+      <div class="watch-price">$130</div>
+      <div><span class="watch-tier tier-4">Tier 4</span></div>
+    </div>
+    <div class="watch-row">
+      <div class="watch-ticker">SPCX</div>
+      <div class="watch-name">SpaceX — debut slipped, still pending. Post-lockup only</div>
+      <div class="watch-price">Wait 12+ months</div>
+      <div><span class="watch-tier tier-4">Tier 4</span></div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="callout-label">Undecided — NFLX</span>
+    ~45–48% off its 52-week high. Qualifies on drawdown magnitude but has no thesis and no target price. It is not on the watchlist until it has both. Drawdown alone is not an entry condition.
+  </div>
+</div>
+ 
+<!-- SECTION 9: RULES -->
+<div class="section">
+  <div class="section-label">09 — Pre-Committed Rules</div>
+  <div class="section-title">Discipline written down so it can't be argued with</div>
+  <div class="rules-grid">
+    <div class="rules-col do">
+      <h3>Always</h3>
+      <div class="rule-item">Max provident fund before anything in this document</div>
+      <div class="rule-item">Run the monthly ฿38,000 and the glide-path tranche regardless of market level</div>
+      <div class="rule-item">Verify framework quadrant before any satellite buy</div>
+      <div class="rule-item">Log every discretionary buy against its core-equivalent</div>
+      <div class="rule-item">Track US-situs total against the $100,000 action threshold</div>
+      <div class="rule-item">State the falsification condition before adding any name or tilt</div>
+      <div class="rule-item">Review thesis quarterly, not on price moves</div>
+    </div>
+    <div class="rules-col dont">
+      <h3>Never</h3>
+      <div class="rule-item">Hold a tranche back waiting for a better entry</div>
+      <div class="rule-item">Reduce equity because the market looks expensive</div>
+      <div class="rule-item">Let the satellite exceed 15% of the portfolio</div>
+      <div class="rule-item">Let trading capital bleed into investment capital</div>
+      <div class="rule-item">Buy a name that is not already on the watchlist with a target</div>
+      <div class="rule-item">Act on a macro narrative that cannot be falsified</div>
+      <div class="rule-item">Size up a strategy on a backtest with one start date</div>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="callout-label">On macro narratives</span>
+    Dedollarisation, debt levels, rate expectations and great-power shifts are real topics and mostly priced. A view held <strong>because of a narrative</strong> gets abandoned when the narrative turns, which is usually the worst moment. A view held because it requires no forecast — market-cap weight — survives. If a tilt has no falsification condition, it is a mood, not a thesis.
+  </div>
+</div>
+ 
+<!-- SECTION 10: EVIDENCE -->
+<div class="section">
+  <div class="section-label">10 — Evidence Base</div>
+  <div class="section-title">What the testing actually showed</div>
+  <p class="section-intro">Two backtests inform this version. Both are recorded here with their limitations, so neither gets remembered as stronger than it was.</p>
+  <div class="status-board">
+    <div class="status-row">
+      <span class="status-key">Allocation test</span>
+      <span class="status-val">217 months · Jul 2008 – Jul 2026 · ฿8.25M contributed</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">This allocation</span>
+      <span class="status-val">XIRR 11.60% · vol 19.5% · max DD −37.8%</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Pure S&amp;P 500</span>
+      <span class="status-val" style="color: var(--wait);">XIRR 14.68% · vol 21.7% · max DD −43.6%</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Known weakness</span>
+      <span class="status-val" style="color: var(--avoid);">Single start date, excludes 2000–07 ex-US regime</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Sector-flow test</span>
+      <span class="status-val">Shelved · IR 0.26, t ≈ 0.7 across 16 variants</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Worst calendar year</span>
+      <span class="status-val">−13.5% · 16 of 18 years positive</span>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="callout-label">The number to hold in mind</span>
+    Maximum drawdown on this allocation is <strong>~−38%</strong>, and the true intra-period figure is worse than monthly sampling shows. On a ฿20M portfolio that is ฿8M gone on paper. Nothing in this document changes if that happens. The only version of this plan worth having is the one where the tranches keep buying through it.
+  </div>
+</div>
+ 
+<!-- SECTION 11: OPEN ITEMS -->
+<div class="section">
+  <div class="section-label">11 — Open Items</div>
+  <div class="section-title">Decided, pending, and unresolved</div>
+  <div class="open-row">
+    <div class="open-num">01</div>
+    <div class="open-text">Deploy the ฿20,000 sitting in Dime</div>
+    <div class="open-when tag-act">Today</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">02</div>
+    <div class="open-text">Verify W-8BEN shows 15% withholding on Dime</div>
+    <div class="open-when tag-act">This week</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">03</div>
+    <div class="open-text">Re-upload this file to project settings — v1.0 is still the stored version</div>
+    <div class="open-when tag-act">Today</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">04</div>
+    <div class="open-text">Start-date sensitivity test: rerun the DCA notebook across monthly start dates back to 1996 using SPY vs EFA/ACWI plus gold spot. Plot the distribution of the excess-return gap, not one path</div>
+    <div class="open-when tag-watch">Aug 2026</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">05</div>
+    <div class="open-text">Reconfirm BWXT, TSM, NET, JBL prices against their ATH triggers</div>
+    <div class="open-when tag-watch">Weekly</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">06</div>
+    <div class="open-text">NFLX — write a thesis and target, or drop it from consideration</div>
+    <div class="open-when tag-watch">Open</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">07</div>
+    <div class="open-text">Open IBKR and redirect VT flow to VWRA when US-situs nears $100k</div>
+    <div class="open-when tag-watch">Q3 2027</div>
+  </div>
+  <div class="open-row">
+    <div class="open-num">08</div>
+    <div class="open-text">Decide whether the ฿2,000 Exness sleeve survives, given the ฿996k historical cost</div>
+    <div class="open-when tag-watch">Open</div>
+  </div>
+</div>
+ 
+<!-- SECTION 12: CALENDAR -->
+<div class="section">
+  <div class="section-label">12 — Event Calendar</div>
+  <div class="section-title">Known catalysts on the horizon</div>
+  <div class="calendar-row">
+    <div class="calendar-date">Monthly</div>
+    <div class="calendar-desc">฿38,000 standing order + glide-path tranche</div>
+    <div class="calendar-tag tag-act">Execute</div>
+  </div>
+  <div class="calendar-row">
+    <div class="calendar-date">Sept 2026</div>
+    <div class="calendar-desc">FOMC — market pricing a hike. Priced, therefore not actionable</div>
+    <div class="calendar-tag tag-watch">Noise</div>
+  </div>
+  <div class="calendar-row">
+    <div class="calendar-date">Q3 2027</div>
+    <div class="calendar-desc">Projected US-situs $100k crossing — IBKR / VWRA migration</div>
+    <div class="calendar-tag tag-act">Execute</div>
+  </div>
+  <div class="calendar-row">
+    <div class="calendar-date">Jan 2028</div>
+    <div class="calendar-desc">Glide path complete — cash reaches ~35% of net worth</div>
+    <div class="calendar-tag tag-act">Milestone</div>
+  </div>
+  <div class="calendar-row">
+    <div class="calendar-date">Pending</div>
+    <div class="calendar-desc">SPCX debut — date slipped, confirm before any lockup planning</div>
+    <div class="calendar-tag tag-avoid">Do not buy</div>
+  </div>
+  <div class="calendar-row">
+    <div class="calendar-date">Ongoing</div>
+    <div class="calendar-desc">Hyperscaler capex confirms or breaks the nuclear/power thesis</div>
+    <div class="calendar-tag tag-watch">Watch</div>
+  </div>
+</div>
+ 
+<!-- SECTION 13: REVIEW -->
+<div class="section">
+  <div class="section-label">13 — Review Cadence</div>
+  <div class="section-title">How often this document gets updated</div>
+  <div class="status-board">
+    <div class="status-row">
+      <span class="status-key">Weekly</span>
+      <span class="status-val">Watchlist price check · note triggers hit</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Monthly</span>
+      <span class="status-val">Confirm the standing order executed · nothing else</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Quarterly</span>
+      <span class="status-val">Alpha log mark-to-market · US-situs total · thesis review</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Annually</span>
+      <span class="status-val">Full rewrite · re-derive allocation from first principles</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">On version bump</span>
+      <span class="status-val" style="color: var(--avoid);">Download and re-upload to project settings immediately</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<div class="footer">
+  Personal Runbook · Version 1.4 · Not financial advice<br>
+  The plan is no longer the hard part
+</div>
+ 
+</div>
+</body>
+</html>
+ 
